@@ -7,7 +7,12 @@ export default defineConfig(({ mode }) => {
   const backendTarget = env.VITE_API_BASE_URL;
 
   return {
+    base: './',
     plugins: [react()],
+    build: {
+      target: 'es2015',
+      cssTarget: 'chrome61',
+    },
     server: {
       proxy: {
         '/past-life': {
